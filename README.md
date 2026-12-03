@@ -8,7 +8,7 @@
 -->
 
 [![PyPI-Server](https://img.shields.io/pypi/v/assorthead.svg)](https://pypi.org/project/assorthead/)
-![Unit tests](https://github.com/BiocPy/assorthead/actions/workflows/pypi-test.yml/badge.svg)
+![Unit tests](https://github.com/BiocPy/assorthead/actions/workflows/run-tests.yml/badge.svg)
 
 # Assorted C++ headers
 
@@ -27,7 +27,7 @@ Developers can install **assorthead** via the usual `pip` commands:
 pip install assorthead
 ```
 
-We add all headers to the compiler's search path using the `include_dirs` argument in the `setup()` command in our `setup.py`:
+We add all headers to the compiler's search path, e.g., using the `include_dirs` argument in the `setup()` command in our `setup.py`.
 
 ```python
 setup(
@@ -49,6 +49,17 @@ setup(
         )
     ],
 )
+```
+
+For packages based on Cmake and **scikit-built-core**, we obtain the path via `execute_process()` and add it to our `target_include_directories()`:
+
+```cmake
+execute_process(
+    COMMAND ${Python_EXECUTABLE} -c "import assorthead; print(assorthead.includes())"
+    OUTPUT_VARIABLE ASSORTHEAD_INCLUDE_DIR
+    OUTPUT_STRIP_TRAILING_WHITESPACE
+)
+target_include_directories(_lib_target PRIVATE ${ASSORTHEAD_INCLUDE_DIR})
 ```
 
 See [`extern/manifest.csv`](extern/manifest.csv) for the list of vendored libraries and their versions.

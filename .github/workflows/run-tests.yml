@@ -1,7 +1,7 @@
 # This workflow will install Python dependencies, run tests and lint with a single version of Python
 # For more information see: https://help.github.com/actions/language-and-framework-guides/using-python-with-github-actions
 
-name: Test the package
+name: Test package
 
 on:
   push:
@@ -33,11 +33,6 @@ jobs:
           python-version: ${{ steps.find-version.outputs.version }}
           cache: 'pip'
 
-      - name: Install Python dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install flake8 pytest tox
-
       - name: Cache sources
         id: cache-sources
         uses: actions/cache@v6
@@ -50,6 +45,8 @@ jobs:
           cd extern
           ./fetch.py
 
-      - name: Test with tox
-        run: |
-          tox
+      - name: Install the package
+        run: python3 -m pip install --group test .
+
+      - name: Test the package
+        run: python3 -m pytest tests/ --cov
