@@ -41,7 +41,7 @@ jobs:
           key: sources-${{ hashFiles('extern/manifest.csv') }}
 
       - name: Fetch C++ dependencies
-        run: | 
+        run: |
           cd extern
           ./fetch.py
 
